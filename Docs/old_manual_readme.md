@@ -38,31 +38,31 @@ sensor:
         value_template: >
           {% if now().month in [6,7,8,9] %}
             {% if states("sensor.bimonthly_energy") | float < 240 %}
-              {{1.68}}
+              {{1.78}}
             {% elif states("sensor.bimonthly_energy") | float >= 240  and states("sensor.bimonthly_energy") | float < 660 %}
-              {{2.45}}
+              {{2.55}}
             {% elif states("sensor.bimonthly_energy") | float >= 660  and states("sensor.bimonthly_energy") | float < 1000 %}
-              {{3.7}}
+              {{3.8}}
             {% elif states("sensor.bimonthly_energy") | float >= 1000  and states("sensor.bimonthly_energy") | float < 1400 %}
-              {{5.04}}
+              {{5.14}}
             {% elif states("sensor.bimonthly_energy") | float >= 1400  and states("sensor.bimonthly_energy") | float < 2000 %}
-              {{6.24}}
+              {{6.44}}
             {% elif states("sensor.bimonthly_energy") | float >= 2000 %}
-              {{8.46}}
+              {{8.86}}
             {% endif %}
           {% else %}
             {% if states("sensor.bimonthly_energy") | float < 240 %}
-              {{1.68}}
+              {{1.78}}
             {% elif states("sensor.bimonthly_energy") | float >= 240  and states("sensor.bimonthly_energy") | float < 660 %}
-              {{2.16}}
+              {{2.26}}
             {% elif states("sensor.bimonthly_energy") | float >= 660  and states("sensor.bimonthly_energy") | float < 1000 %}
-              {{3.03}}
+              {{3.13}}
             {% elif states("sensor.bimonthly_energy") | float >= 1000  and states("sensor.bimonthly_energy") | float < 1400 %}
-              {{4.14}}
+              {{4.24}}
             {% elif states("sensor.bimonthly_energy") | float >= 1400  and states("sensor.bimonthly_energy") | float < 2000 %}
-              {{5.07}}
+              {{5.27}}
             {% elif states("sensor.bimonthly_energy") | float >= 2000 %}
-              {{6.63}}
+              {{7.03}}
             {% endif %}
           {% endif %}
         friendly_name: "目前電度單價"
@@ -77,29 +77,29 @@ sensor:
             {% if states("sensor.bimonthly_energy") | float < 240 %}
               {{(states("sensor.bimonthly_energy") | float * states("sensor.kwh_cost") | float) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 240  and states("sensor.bimonthly_energy") | float < 660 %}
-              {{(((states("sensor.bimonthly_energy") | float - 240) * states("sensor.kwh_cost") | float) + 403.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 240) * states("sensor.kwh_cost") | float) + 427) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 660  and states("sensor.bimonthly_energy") | float < 1000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 660) * states("sensor.kwh_cost") | float) + 1432.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 660) * states("sensor.kwh_cost") | float) + 1498) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 1000  and states("sensor.bimonthly_energy") | float < 1400 %}
-              {{(((states("sensor.bimonthly_energy") | float - 1000) * states("sensor.kwh_cost") | float) + 2690.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 1000) * states("sensor.kwh_cost") | float) + 2790) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 1400  and states("sensor.bimonthly_energy") | float < 2000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 1400) * states("sensor.kwh_cost") | float) + 4706.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 1400) * states("sensor.kwh_cost") | float) + 4846) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 2000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 2000) * states("sensor.kwh_cost") | float) + 8450.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 2000) * states("sensor.kwh_cost") | float) + 8710) | round(0)}}
             {% endif %}
           {% else %}
             {% if states("sensor.bimonthly_energy") | float < 240 %}
               {{(states("sensor.bimonthly_energy") | float * states("sensor.kwh_cost") | float) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 240  and states("sensor.bimonthly_energy") | float < 660 %}
-              {{(((states("sensor.bimonthly_energy") | float - 240) * states("sensor.kwh_cost") | float) + 403.2) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 240) * states("sensor.kwh_cost") | float) + 427) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 660  and states("sensor.bimonthly_energy") | float < 1000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 660) * states("sensor.kwh_cost") | float) + 1310.4) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 660) * states("sensor.kwh_cost") | float) + 1376) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 1000  and states("sensor.bimonthly_energy") | float < 1400 %}
-              {{(((states("sensor.bimonthly_energy") | float - 1000) * states("sensor.kwh_cost") | float) + 2340.6) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 1000) * states("sensor.kwh_cost") | float) + 2441) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 1400  and states("sensor.bimonthly_energy") | float < 2000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 1400) * states("sensor.kwh_cost") | float) + 3996.6) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 1400) * states("sensor.kwh_cost") | float) + 4137) | round(0)}}
             {% elif states("sensor.bimonthly_energy") | float >= 2000 %}
-              {{(((states("sensor.bimonthly_energy") | float - 2000) * states("sensor.kwh_cost") | float) + 7038.6) | round(0)}}
+              {{(((states("sensor.bimonthly_energy") | float - 2000) * states("sensor.kwh_cost") | float) + 7299) | round(0)}}
             {% endif %}
           {% endif %}
         friendly_name: "目前總電費"
